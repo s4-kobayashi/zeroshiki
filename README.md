@@ -5,24 +5,21 @@
 
 ## 公開(GitHub Pages)
 
-リポジトリを push すると `.github/workflows/pages.yml` が走り、GitHub Pages を**自動で有効化して**配信する。
-Web UI での設定切り替えは要らない。
+**ブランチ配信で公開している。** `index.html` はリポジトリ直下にあり、実行時のパスはすべて相対なので、
+Pages がリポジトリ root をそのまま配れば動く。ビルド手順もワークフローも要らない。
 
-```bash
-gh auth login
-```
+設定は一度だけ:
 
-```bash
-gh repo create zeroshiki --public --source=. --remote=origin --push
-```
+> Settings → Pages → Build and deployment → Source: **Deploy from a branch** →
+> Branch: **main** / **/(root)** → Save
 
-完了後の URL は `https://<ユーザー名>.github.io/zeroshiki/`。初回は Actions の完了まで 1〜2 分かかる。
-進行状況は `gh run watch` で見られる。
+公開 URL は `https://<ユーザー名>.github.io/<リポジトリ名>/`。初回は反映まで 1〜2 分。
 
-公開されるのは `index.html` / `style.css` / `src/` / `assets/` / `zeroshiki.html` の約 14 MB。
-元絵の `image/`(30 MB)はリポジトリには入るが、再生成にしか使わないのでサイトには含めない。
+GitHub Actions で配信する方式(`actions/configure-pages` の `enablement: true` で Pages 自体を
+自動作成する)も試したが、この環境では `configure-pages` が失敗した。ワークフローのトークン権限に
+依存しないブランチ配信のほうが確実なため、そちらを採っている。
 
-リポジトリ名を変えると URL のパスもその名前になる。Pages は相対パスのみで動くよう作ってあるので、
+リポジトリ名を変えると URL のパスもその名前になる。相対パスのみで作ってあるので、
 どんな名前でもそのまま動く(サブパス配信は実測で確認済み)。
 
 ## 起動
