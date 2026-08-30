@@ -3,6 +3,28 @@
 添付の 5 キャラクターで遊ぶ、ブラウザ実行の縦スクロール弾幕シューティング。STAGE 1 のみ実装。
 5 人から 3 人を編成し、戦闘中に Tab で交代しながら 1 ステージ(約 3 分)を突破する。
 
+## 公開(GitHub Pages)
+
+リポジトリを push すると `.github/workflows/pages.yml` が走り、GitHub Pages を**自動で有効化して**配信する。
+Web UI での設定切り替えは要らない。
+
+```bash
+gh auth login
+```
+
+```bash
+gh repo create zeroshiki --public --source=. --remote=origin --push
+```
+
+完了後の URL は `https://<ユーザー名>.github.io/zeroshiki/`。初回は Actions の完了まで 1〜2 分かかる。
+進行状況は `gh run watch` で見られる。
+
+公開されるのは `index.html` / `style.css` / `src/` / `assets/` / `zeroshiki.html` の約 14 MB。
+元絵の `image/`(30 MB)はリポジトリには入るが、再生成にしか使わないのでサイトには含めない。
+
+リポジトリ名を変えると URL のパスもその名前になる。Pages は相対パスのみで動くよう作ってあるので、
+どんな名前でもそのまま動く(サブパス配信は実測で確認済み)。
+
 ## 起動
 
 ### 1. サーバーも Node.js も要らない方法(推奨)
