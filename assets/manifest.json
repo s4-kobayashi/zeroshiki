@@ -1,0 +1,132 @@
+{
+  "pino": {
+    "label": "ピノ",
+    "sprite": "assets/sprite_pino.png",
+    "spriteSize": [
+      161,
+      260
+    ],
+    "portrait": "assets/portrait_pino.png",
+    "portraitSize": [
+      327,
+      420
+    ],
+    "cutin": "assets/cutin_pino.jpg",
+    "cutinSize": [
+      1400,
+      933
+    ],
+    "cutinFocus": [
+      0.485,
+      0.3
+    ],
+    "matting": {
+      "sprite": "rembg:isnet-anime",
+      "portrait": "rembg:isnet-anime"
+    }
+  },
+  "kagura": {
+    "label": "神楽",
+    "sprite": "assets/sprite_kagura.png",
+    "spriteSize": [
+      171,
+      260
+    ],
+    "portrait": "assets/portrait_kagura.png",
+    "portraitSize": [
+      391,
+      420
+    ],
+    "cutin": "assets/cutin_kagura.jpg",
+    "cutinSize": [
+      1400,
+      933
+    ],
+    "cutinFocus": [
+      0.5,
+      0.17
+    ],
+    "matting": {
+      "sprite": "rembg:isnet-anime",
+      "portrait": "rembg:isnet-anime"
+    }
+  },
+  "yamato": {
+    "label": "大和",
+    "sprite": "assets/sprite_yamato.png",
+    "spriteSize": [
+      197,
+      260
+    ],
+    "portrait": "assets/portrait_yamato.png",
+    "portraitSize": [
+      404,
+      420
+    ],
+    "cutin": "assets/cutin_yamato.jpg",
+    "cutinSize": [
+      1400,
+      933
+    ],
+    "cutinFocus": [
+      0.35,
+      0.25
+    ],
+    "matting": {
+      "sprite": "rembg:isnet-anime",
+      "portrait": "rembg:isnet-anime"
+    }
+  },
+  "kakyoin": {
+    "label": "花京院",
+    "sprite": "assets/sprite_kakyoin.png",
+    "spriteSize": [
+      187,
+      260
+    ],
+    "portrait": "assets/portrait_kakyoin.png",
+    "portraitSize": [
+      448,
+      420
+    ],
+    "cutin": "assets/cutin_kakyoin.jpg",
+    "cutinSize": [
+      1400,
+      1120
+    ],
+    "cutinFocus": [
+      0.3,
+      0.18
+    ],
+    "matting": {
+      "sprite": "rembg:isnet-anime",
+      "portrait": "rembg:isnet-anime"
+    }
+  },
+  "kongou": {
+    "label": "金剛",
+    "sprite": "assets/sprite_kongou.png",
+    "spriteSize": [
+      201,
+      260
+    ],
+    "portrait": "assets/portrait_kongou.png",
+    "portraitSize": [
+      420,
+      420
+    ],
+    "cutin": "assets/cutin_kongou.jpg",
+    "cutinSize": [
+      1170,
+      1400
+    ],
+    "cutinFocus": [
+      0.53,
+      0.22
+    ],
+    "matting": {
+      "sprite": "rembg:isnet-anime",
+      "portrait": "rembg:isnet-anime"
+    }
+  }
+}

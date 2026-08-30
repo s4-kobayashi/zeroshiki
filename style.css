@@ -1,0 +1,133 @@
+/* ZEROSHIKI — shell only. Everything inside the canvas is drawn in JS.
+   Palette (shared with src/ui/theme.js):
+     ink #07070C  void #0E1120  vermilion #E23C2E
+     gold #D9A441 washi #F2ECE1 cyan #4DE3FF  rot #6B4A8F          */
+:root {
+  --ink: #07070c;
+  --void: #0e1120;
+  --vermilion: #e23c2e;
+  --gold: #d9a441;
+  --washi: #f2ece1;
+  --cyan: #4de3ff;
+  --font-display: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "MS PMincho", serif;
+  --font-body: "Yu Gothic UI", "Yu Gothic", "Meiryo", "Hiragino Sans", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--ink);
+  color: var(--washi);
+  font-family: var(--font-body);
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(120% 90% at 50% 0%, #14172b 0%, #07070c 62%);
+}
+
+#screen {
+  display: block;
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  image-rendering: auto;
+  background: var(--ink);
+  outline: none;
+}
+
+#screen:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+/* ---- boot / loading overlay -------------------------------------------- */
+#boot {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0;
+  background: var(--ink);
+  transition: opacity 520ms ease;
+}
+
+#boot.done { opacity: 0; pointer-events: none; }
+
+.boot-mark {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: 0.5em;
+  text-indent: 0.5em;
+  color: var(--vermilion);
+}
+
+.boot-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 8vw, 92px);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-indent: 0.16em;
+  line-height: 1;
+  color: var(--washi);
+}
+
+.boot-sub {
+  margin: 14px 0 34px;
+  font-size: clamp(12px, 1.6vw, 16px);
+  letter-spacing: 0.62em;
+  text-indent: 0.62em;
+  color: #8d90a4;
+}
+
+.boot-bar {
+  width: min(360px, 62vw);
+  height: 2px;
+  background: #23263a;
+  overflow: hidden;
+}
+
+.boot-bar > i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--vermilion), var(--gold));
+  transition: width 180ms linear;
+}
+
+.boot-note {
+  margin: 16px 0 0;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: #6c6f82;
+  font-variant-numeric: tabular-nums;
+}
+
+#rotate-note {
+  position: absolute;
+  inset: auto 0 12px;
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: #6c6f82;
+  display: none;
+}
+
+@media (orientation: portrait) and (max-width: 900px) {
+  #rotate-note { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #boot, .boot-bar > i { transition-duration: 1ms; }
+}

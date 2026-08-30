@@ -1,0 +1,8 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log
+
+# nothing here is generated at run time; assets/ and zeroshiki.html are
+# build outputs but are committed on purpose so the page works with no toolchain
+node_modules/

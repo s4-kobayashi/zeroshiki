@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZEROSHIKI ―機神巫女戦線―</title>
+<!-- No remote assets: the game must run from a bare static server with no network.
+     Display type uses the system 明朝 (Yu Mincho / Hiragino), body uses the system gothic. -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-label="ZEROSHIKI ゲーム画面">
+  <canvas id="screen" width="1280" height="720" tabindex="0"
+          aria-label="ゲーム描画領域。方向キーで移動、Zでショット、Xで必殺技、Tabで機体交代。"></canvas>
+
+  <div id="boot" role="status" aria-live="polite">
+    <p class="boot-mark">零式</p>
+    <h1 class="boot-title">ZEROSHIKI</h1>
+    <p class="boot-sub">機神巫女戦線</p>
+    <div class="boot-bar"><i id="boot-fill"></i></div>
+    <p class="boot-note" id="boot-note">機体データを展開しています</p>
+  </div>
+
+  <p id="rotate-note">画面を横向きにしてください</p>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
